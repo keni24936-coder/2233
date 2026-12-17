@@ -25,11 +25,13 @@ android {
         val keystoreAlias = System.getenv("ANDROID_KEY_ALIAS")?.takeIf { it.isNotBlank() } ?: "androiddebugkey"
         val keystoreKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")?.takeIf { it.isNotBlank() } ?: "android"
 
-        getByName("debug") {
-            storeFile = keystoreFile
-            storePassword = keystorePassword
-            keyAlias = keystoreAlias
-            keyPassword = keystoreKeyPassword
+        if (keystoreFile.exists()) {
+            getByName("debug") {
+                storeFile = keystoreFile
+                storePassword = keystorePassword
+                keyAlias = keystoreAlias
+                keyPassword = keystoreKeyPassword
+            }
         }
     }
 
